@@ -110,6 +110,11 @@ export function resolveViteHmrHost(bindHost: string): string | undefined {
   return bindHost;
 }
 
+function normalizeViteBase(value: string | undefined) {
+  if (!value || value === "/") return "/";
+  return `/${value.replace(/^\/+|\/+$/g, "")}/`;
+}
+
 export function shouldServeViteDevHtml(req: ExpressRequest): boolean {
   const pathname = req.path;
   if (VITE_DEV_STATIC_PATHS.has(pathname)) return false;
@@ -399,9 +404,11 @@ export async function createApp(
     const publicUiRoot = path.resolve(uiRoot, "public");
     const hmrPort = resolveViteHmrPort(opts.serverPort);
     const hmrHost = resolveViteHmrHost(opts.bindHost);
+    const viteBase = normalizeViteBase(process.env.VITE_BASE_PATH);
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       root: uiRoot,
+      base: viteBase,
       appType: "custom",
       server: {
         middlewareMode: true,
@@ -416,6 +423,7 @@ export async function createApp(
     viteHtmlRenderer = createCachedViteHtmlRenderer({
       vite,
       uiRoot,
+      basePath: viteBase,
       brandHtml: applyUiBranding,
     });
     const renderViteHtml = viteHtmlRenderer;

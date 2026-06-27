@@ -15,8 +15,10 @@ import { EditorAutocompleteProvider } from "./context/EditorAutocompleteContext"
 import { ToastProvider } from "./context/ToastContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { appBasePath, withBasePath } from "@/lib/base-path";
 import { initPluginBridge } from "./plugins/bridge-init";
 import { PluginLauncherProvider } from "./plugins/launchers";
+import "@/i18n";
 import "@mdxeditor/editor/style.css";
 import "./index.css";
 
@@ -24,7 +26,7 @@ initPluginBridge(React, ReactDOM);
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js");
+    navigator.serviceWorker.register(withBasePath("/sw.js"));
   });
 }
 
@@ -46,7 +48,7 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
-        <BrowserRouter>
+        <BrowserRouter basename={appBasePath || undefined}>
           <CompanyProvider>
             <EditorAutocompleteProvider>
               <ToastProvider>

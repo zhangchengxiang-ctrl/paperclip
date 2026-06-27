@@ -4,7 +4,13 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { createUiDevWatchOptions } from "./src/lib/vite-watch";
 
+function normalizeBase(value: string | undefined) {
+  if (!value || value === "/") return "/";
+  return `/${value.replace(/^\/+|\/+$/g, "")}/`;
+}
+
 export default defineConfig(({ mode }) => ({
+  base: normalizeBase(process.env.VITE_BASE_PATH),
   plugins: [react(), tailwindcss()],
   build: {
     minify: "esbuild",

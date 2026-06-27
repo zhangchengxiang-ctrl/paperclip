@@ -150,7 +150,7 @@ describe("AuthPage", () => {
     const root = await mount();
 
     const createOne = Array.from(container.querySelectorAll("button")).find(
-      (button) => button.textContent === "Create one",
+      (button) => button.textContent === "创建一个",
     );
     expect(createOne).not.toBeNull();
 
@@ -200,7 +200,7 @@ describe("AuthPage", () => {
     const alert = container.querySelector('[role="alert"]') as HTMLElement;
     expect(alert).not.toBeNull();
     expect(alert.hasAttribute("aria-live")).toBe(false);
-    expect(alert.textContent).toContain("Invalid email or password");
+    expect(alert.textContent).toContain("邮箱或密码无效");
 
     const errorId = alert.id;
     expect(errorId.length).toBeGreaterThan(0);

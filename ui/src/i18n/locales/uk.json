@@ -5,5 +5,49 @@
       "description": "Почніть зі створення компанії.",
       "newCompany": "Нова компанія"
     }
+  },
+  "auth": {
+    "signInTitle": "Sign in to Paperclip",
+    "signUpTitle": "Create your Paperclip account",
+    "signInDescription": "Use your email and password to access this instance.",
+    "signUpDescription": "Create an account for this instance. Email confirmation is not required in v1.",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "submitWorking": "Working…",
+    "submitSignIn": "Sign In",
+    "submitSignUp": "Create Account",
+    "needAccount": "Need an account?",
+    "alreadyAccount": "Already have an account?",
+    "createOne": "Create one",
+    "signInLink": "Sign in",
+    "errors": {
+      "authenticationFailed": "Authentication failed",
+      "requiredFields": "Please fill in all required fields."
+    }
+  },
+  "sidebar": {
+    "openSearch": "Open search",
+    "keepExpanded": "Keep sidebar expanded",
+    "expand": "Expand sidebar",
+    "collapse": "Collapse sidebar",
+    "newTask": "New Task",
+    "dashboard": "Dashboard",
+    "inbox": "Inbox",
+    "unread": "unread",
+    "conferenceRoom": "Conference Room",
+    "work": "Work",
+    "tasks": "Tasks",
+    "routines": "Routines",
+    "goals": "Goals",
+    "artifacts": "Artifacts",
+    "workspaces": "Workspaces",
+    "projects": "Projects",
+    "company": "Company",
+    "org": "Org",
+    "skills": "Skills",
+    "costs": "Costs",
+    "activity": "Activity",
+    "settings": "Settings"
   }
 }

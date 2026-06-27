@@ -2,8 +2,52 @@
   "app": {
     "noCompanies": {
       "title": "创建您的第一家公司",
-      "description": "通过创建公司开始。",
+      "description": "创建一家公司即可开始使用。",
       "newCompany": "新公司"
     }
+  },
+  "auth": {
+    "signInTitle": "登录 Paperclip",
+    "signUpTitle": "创建您的 Paperclip 账号",
+    "signInDescription": "使用邮箱和密码访问此实例。",
+    "signUpDescription": "为此实例创建账号。v1 暂不需要邮箱确认。",
+    "nameLabel": "姓名",
+    "emailLabel": "邮箱",
+    "passwordLabel": "密码",
+    "submitWorking": "处理中…",
+    "submitSignIn": "登录",
+    "submitSignUp": "创建账号",
+    "needAccount": "还没有账号？",
+    "alreadyAccount": "已有账号？",
+    "createOne": "创建一个",
+    "signInLink": "登录",
+    "errors": {
+      "authenticationFailed": "认证失败",
+      "requiredFields": "请填写所有必填字段。"
+    }
+  },
+  "sidebar": {
+    "openSearch": "打开搜索",
+    "keepExpanded": "保持侧边栏展开",
+    "expand": "展开侧边栏",
+    "collapse": "收起侧边栏",
+    "newTask": "新建任务",
+    "dashboard": "仪表盘",
+    "inbox": "收件箱",
+    "unread": "未读",
+    "conferenceRoom": "会议室",
+    "work": "工作",
+    "tasks": "任务",
+    "routines": "例行任务",
+    "goals": "目标",
+    "artifacts": "成果",
+    "workspaces": "工作区",
+    "projects": "项目",
+    "company": "公司",
+    "org": "组织",
+    "skills": "技能",
+    "costs": "成本",
+    "activity": "活动",
+    "settings": "设置"
   }
 }
