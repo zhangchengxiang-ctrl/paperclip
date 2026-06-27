@@ -11,7 +11,8 @@ drizzle/meta/
 coverage/
 .DS_Store
 data/
-.local-run/
+runtime/*
+!runtime/README.md
 .paperclip/
 .pnpm-store/
 tmp-*
