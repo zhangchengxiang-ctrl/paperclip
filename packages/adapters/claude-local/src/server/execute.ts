@@ -32,6 +32,7 @@ import {
   applyPaperclipWorkspaceEnv,
   buildPaperclipEnv,
   readPaperclipRuntimeSkillEntries,
+  canonicalizeDesiredPaperclipSkillReference,
   readPaperclipIssueWorkModeFromContext,
   joinPromptSections,
   buildInvocationEnvForLogs,
@@ -438,6 +439,24 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
   const billingType = resolveClaudeBillingType(effectiveEnv);
   const claudeSkillEntries = await readPaperclipRuntimeSkillEntries(config, __moduleDir);
   const desiredSkillNames = new Set(resolveClaudeDesiredSkillNames(config, claudeSkillEntries));
+
+  // Merge project-level additionalSkills if present
+  const projectContext = parseObject(context.paperclipProject);
+  const executionWorkspacePolicy = parseObject(projectContext.executionWorkspacePolicy);
+  const additionalSkills = Array.isArray(executionWorkspacePolicy.additionalSkills)
+    ? executionWorkspacePolicy.additionalSkills
+    : [];
+
+  for (const skillReference of additionalSkills) {
+    if (typeof skillReference !== "string") continue;
+    const canonicalKey = canonicalizeDesiredPaperclipSkillReference(
+      skillReference,
+      claudeSkillEntries,
+    );
+    if (canonicalKey) {
+      desiredSkillNames.add(canonicalKey);
+    }
+  }
   // When instructionsFilePath is configured, build a stable content-addressed
   // file that includes both the file content and the path directive, so we only
   // need --append-system-prompt-file (Claude CLI forbids using both flags together).

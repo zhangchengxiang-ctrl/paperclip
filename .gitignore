@@ -32,6 +32,7 @@ packages/db/seed-*.mjs
 
 # npm publish build artifacts
 cli/package.dev.json
+server/ui-dist/
 
 # Build artifacts in src directories
 server/src/**/*.js
@@ -45,7 +46,9 @@ diagnostics/
 # Editor / tool temp files
 *.tmp
 .vscode/
+.claude/settings.json
 .claude/settings.local.json
+skills/paperclip-dev/
 .paperclip-local/
 /.idea/
 /.agents/
